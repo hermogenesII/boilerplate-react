@@ -10,9 +10,9 @@ import LanguageDetector from "i18next-browser-languagedetector"
  * 
  * Languages supported:
  * - English (en) - Default
- * - Spanish (es)
- * - French (fr)
- * - German (de)
+ * - Korean (ko)
+ * 
+ * TODO: Add more languages (es, fr, de, etc.)
  * 
  * To add more languages:
  * 1. Add translation files in src/locales/[lang]/translation.json
@@ -82,62 +82,62 @@ const resources = {
       },
     },
   },
-  es: {
+  ko: {
     translation: {
       common: {
-        welcome: "Bienvenido",
-        loading: "Cargando...",
-        error: "Error",
-        success: "Éxito",
-        cancel: "Cancelar",
-        confirm: "Confirmar",
-        save: "Guardar",
-        delete: "Eliminar",
-        edit: "Editar",
-        close: "Cerrar",
-        back: "Atrás",
-        next: "Siguiente",
-        previous: "Anterior",
-        submit: "Enviar",
-        search: "Buscar",
+        welcome: "환영합니다",
+        loading: "로딩 중...",
+        error: "오류",
+        success: "성공",
+        cancel: "취소",
+        confirm: "확인",
+        save: "저장",
+        delete: "삭제",
+        edit: "편집",
+        close: "닫기",
+        back: "뒤로",
+        next: "다음",
+        previous: "이전",
+        submit: "제출",
+        search: "검색",
       },
       auth: {
-        signIn: "Iniciar Sesión",
-        signUp: "Registrarse",
-        signOut: "Cerrar Sesión",
-        email: "Correo Electrónico",
-        password: "Contraseña",
-        confirmPassword: "Confirmar Contraseña",
-        forgotPassword: "¿Olvidaste tu contraseña?",
-        resetPassword: "Restablecer Contraseña",
-        rememberMe: "Recordarme",
-        createAccount: "Crear Cuenta",
-        alreadyHaveAccount: "¿Ya tienes una cuenta?",
-        dontHaveAccount: "¿No tienes una cuenta?",
-        welcomeBack: "Bienvenido de nuevo",
-        signInToContinue: "Inicia sesión en tu cuenta para continuar",
-        createAccountTitle: "Crear una cuenta",
-        enterInfo: "Ingresa tu información para comenzar",
+        signIn: "로그인",
+        signUp: "회원가입",
+        signOut: "로그아웃",
+        email: "이메일",
+        password: "비밀번호",
+        confirmPassword: "비밀번호 확인",
+        forgotPassword: "비밀번호를 잊으셨나요?",
+        resetPassword: "비밀번호 재설정",
+        rememberMe: "로그인 상태 유지",
+        createAccount: "계정 만들기",
+        alreadyHaveAccount: "이미 계정이 있으신가요?",
+        dontHaveAccount: "계정이 없으신가요?",
+        welcomeBack: "다시 오신 것을 환영합니다",
+        signInToContinue: "계속하려면 계정에 로그인하세요",
+        createAccountTitle: "계정 만들기",
+        enterInfo: "시작하려면 정보를 입력하세요",
       },
       nav: {
-        home: "Inicio",
-        dashboard: "Panel",
-        profile: "Perfil",
-        settings: "Configuración",
+        home: "홈",
+        dashboard: "대시보드",
+        profile: "프로필",
+        settings: "설정",
       },
       errors: {
-        somethingWentWrong: "Algo salió mal",
-        tryAgain: "Intentar de Nuevo",
-        goHome: "Ir al Inicio",
-        invalidCredentials: "Credenciales inválidas",
-        emailRequired: "El correo electrónico es requerido",
-        passwordRequired: "La contraseña es requerida",
-        passwordTooShort: "La contraseña debe tener al menos 6 caracteres",
-        passwordsDoNotMatch: "Las contraseñas no coinciden",
+        somethingWentWrong: "문제가 발생했습니다",
+        tryAgain: "다시 시도",
+        goHome: "홈으로 이동",
+        invalidCredentials: "잘못된 자격 증명",
+        emailRequired: "이메일이 필요합니다",
+        passwordRequired: "비밀번호가 필요합니다",
+        passwordTooShort: "비밀번호는 최소 6자 이상이어야 합니다",
+        passwordsDoNotMatch: "비밀번호가 일치하지 않습니다",
       },
     },
   },
-  // TODO: Add more languages (fr, de, etc.) by creating translation files
+  // TODO: Add more languages (es, fr, de, etc.) by creating translation files
 }
 
 i18n
