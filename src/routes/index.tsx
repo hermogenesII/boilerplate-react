@@ -3,6 +3,8 @@ import Landing from "@/pages/Landing"
 import Dashboard from "@/pages/Dashboard"
 import Login from "@/pages/Login"
 import Signup from "@/pages/Signup"
+import ForgotPassword from "@/pages/ForgotPassword"
+import ResetPassword from "@/pages/ResetPassword"
 import { ProtectedRoute } from "@/components/ProtectedRoute"
 
 /**
@@ -13,6 +15,8 @@ import { ProtectedRoute } from "@/components/ProtectedRoute"
  * - / (public) - Landing page (marketing)
  * - /login (public) - Login page
  * - /signup (public) - Signup page
+ * - /forgot-password (public) - Forgot password page
+ * - /reset-password (public) - Reset password page (from email link)
  * - /dashboard (protected) - User dashboard (requires authentication)
  */
 export const router = createBrowserRouter([
@@ -27,6 +31,14 @@ export const router = createBrowserRouter([
   {
     path: "/signup",
     element: <Signup />,
+  },
+  {
+    path: "/forgot-password",
+    element: <ForgotPassword />,
+  },
+  {
+    path: "/reset-password",
+    element: <ResetPassword />,
   },
   {
     path: "/dashboard",

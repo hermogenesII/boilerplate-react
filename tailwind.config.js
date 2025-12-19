@@ -1,5 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  // Enable dark mode using class strategy
+  darkMode: ["class"],
   // Content paths - Tailwind scans these files for class names
   content: [
     "./index.html",
