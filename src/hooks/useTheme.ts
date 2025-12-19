@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react"
-import { getTheme, setTheme, applyTheme, type Theme } from "@/lib/theme"
+import { getTheme, setTheme, applyTheme } from "@/lib/theme"
+import type { Theme } from "@/lib/theme"
 
 /**
  * useTheme Hook

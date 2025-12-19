@@ -13,7 +13,7 @@
  * }
  */
 
-type Theme = "light" | "dark" | "system"
+export type Theme = "light" | "dark" | "system"
 
 const THEME_STORAGE_KEY = "theme"
 const THEME_ATTRIBUTE = "data-theme"
@@ -68,7 +68,7 @@ export function initTheme() {
   if (typeof window !== "undefined") {
     window
       .matchMedia("(prefers-color-scheme: dark)")
-      .addEventListener("change", (e) => {
+      .addEventListener("change", () => {
         const currentTheme = getTheme()
         if (currentTheme === "system") {
           applyTheme("system")
