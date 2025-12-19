@@ -1,4 +1,5 @@
 import type { ReactNode } from "react"
+import { cn } from "@/lib/utils"
 import { ThemeToggle } from "@/components/ThemeToggle"
 import { LanguageSwitcher } from "@/components/LanguageSwitcher"
 
@@ -57,7 +58,7 @@ export function Layout({
   }
 
   return (
-    <div className={className || "min-h-screen bg-background"}>
+    <div className={cn("min-h-screen bg-background", className)}>
       {/* Header Controls - Theme Toggle and Language Switcher */}
       {showHeaderControls && (
         <header
