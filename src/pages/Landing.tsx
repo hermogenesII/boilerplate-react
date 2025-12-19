@@ -2,6 +2,8 @@ import { Link } from "react-router-dom"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { ArrowRight, CheckCircle2, Zap, Shield, Database, Code } from "lucide-react"
+import { ThemeToggle } from "@/components/ThemeToggle"
+import { LanguageSwitcher } from "@/components/LanguageSwitcher"
 
 /**
  * Landing Page Component
@@ -12,6 +14,11 @@ import { ArrowRight, CheckCircle2, Zap, Shield, Database, Code } from "lucide-re
 export default function Landing() {
   return (
     <div className="min-h-screen bg-background">
+      {/* Header with Theme and Language Controls - Mobile-first: Top right */}
+      <header className="container mx-auto px-4 py-4 flex justify-end gap-2">
+        <ThemeToggle />
+        <LanguageSwitcher />
+      </header>
       {/* Hero Section - Mobile-first: Stack vertically on mobile, horizontal on desktop */}
       <section className="container mx-auto px-4 py-12 md:py-20 lg:py-24">
         <div className="flex flex-col items-center text-center space-y-6 md:space-y-8">

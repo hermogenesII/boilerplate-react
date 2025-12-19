@@ -4,6 +4,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Container } from "@/components/layout/Container"
 import { useAuth } from "@/hooks/useAuth"
 import { useEffect } from "react"
+import { ThemeToggle } from "@/components/ThemeToggle"
+import { LanguageSwitcher } from "@/components/LanguageSwitcher"
 
 /**
  * Login Page Component
@@ -29,6 +31,12 @@ export default function Login() {
 
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-4">
+      {/* Header with Theme and Language Controls - Mobile-first: Top right */}
+      <header className="absolute top-4 right-4 flex gap-2 z-10">
+        <ThemeToggle />
+        <LanguageSwitcher />
+      </header>
+      
       <Container maxWidth="md" className="w-full">
         <Card className="w-full max-w-md mx-auto">
           <CardHeader className="space-y-1 text-center">

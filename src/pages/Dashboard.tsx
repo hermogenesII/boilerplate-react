@@ -3,6 +3,8 @@ import { Button } from "@/components/ui/button"
 import { User, Database, FileText, Settings, LogOut } from "lucide-react"
 import { useAuth } from "@/hooks/useAuth"
 import { useNavigate } from "react-router-dom"
+import { ThemeToggle } from "@/components/ThemeToggle"
+import { LanguageSwitcher } from "@/components/LanguageSwitcher"
 
 /**
  * Dashboard Page Component
@@ -45,7 +47,13 @@ export default function Dashboard() {
                 Welcome back{user?.email ? `, ${user.email.split("@")[0]}` : ""}! Here's your overview.
               </p>
             </div>
-            <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+            <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto items-center">
+              {/* Theme and Language Controls */}
+              <div className="flex gap-2">
+                <ThemeToggle />
+                <LanguageSwitcher />
+              </div>
+              
               <Button variant="outline" className="w-full sm:w-auto">
                 <Settings className="mr-2 w-4 h-4" />
                 Settings
