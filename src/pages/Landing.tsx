@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { ArrowRight, CheckCircle2, Zap, Shield, Database, Code } from "lucide-react"
@@ -33,12 +34,16 @@ export default function Landing() {
 
           {/* CTA Buttons - Stack on mobile, side-by-side on desktop */}
           <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
-            <Button size="lg" className="w-full sm:w-auto">
-              Get Started
-              <ArrowRight className="ml-2 w-4 h-4" />
+            <Button size="lg" className="w-full sm:w-auto" asChild>
+              <Link to="/signup">
+                Get Started
+                <ArrowRight className="ml-2 w-4 h-4" />
+              </Link>
             </Button>
-            <Button size="lg" variant="outline" className="w-full sm:w-auto">
-              View Documentation
+            <Button size="lg" variant="outline" className="w-full sm:w-auto" asChild>
+              <Link to="/login">
+                Sign In
+              </Link>
             </Button>
           </div>
         </div>
@@ -198,12 +203,16 @@ export default function Landing() {
             </CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg">
-              Get Started
-              <ArrowRight className="ml-2 w-4 h-4" />
+            <Button size="lg" asChild>
+              <Link to="/signup">
+                Get Started
+                <ArrowRight className="ml-2 w-4 h-4" />
+              </Link>
             </Button>
-            <Button size="lg" variant="outline">
-              View on GitHub
+            <Button size="lg" variant="outline" asChild>
+              <Link to="/login">
+                Sign In
+              </Link>
             </Button>
           </CardContent>
         </Card>

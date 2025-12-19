@@ -3,6 +3,31 @@ import type { User, Session } from "@supabase/supabase-js"
 import { supabase, isSupabaseConfigured, FALLBACK_TEST_CREDENTIALS } from "@/lib/supabase"
 
 /**
+ * Supported OAuth Providers
+ * 
+ * These are the OAuth providers supported by Supabase.
+ * Make sure to enable them in your Supabase dashboard.
+ */
+export type OAuthProvider =
+  | "google"
+  | "github"
+  | "apple"
+  | "facebook"
+  | "twitter"
+  | "discord"
+  | "azure"
+  | "bitbucket"
+  | "gitlab"
+  | "keycloak"
+  | "linkedin"
+  | "notion"
+  | "twitch"
+  | "slack"
+  | "spotify"
+  | "workos"
+  | "zoom"
+
+/**
  * Auth Store State Interface
  * 
  * Manages authentication state using Zustand
@@ -33,6 +58,11 @@ interface AuthState {
    * Supports fallback test credentials when Supabase is not configured
    */
   signIn: (email: string, password: string) => Promise<void>
+  /**
+   * Sign in with OAuth provider (Google, GitHub, Apple, etc.)
+   * Redirects to OAuth provider, then back to the app
+   */
+  signInWithOAuth: (provider: OAuthProvider, redirectTo?: string) => Promise<void>
   /**
    * Sign out the current user
    */
@@ -142,6 +172,47 @@ export const useAuthStore = create<AuthState>((set) => ({
       })
     } catch (error) {
       console.error("Error signing in:", error)
+      set({ loading: false })
+      throw error
+    }
+  },
+
+  // Sign in with OAuth
+  signInWithOAuth: async (provider: OAuthProvider, redirectTo?: string) => {
+    set({ loading: true })
+
+    // If Supabase is not configured, show error
+    if (!isSupabaseConfigured) {
+      set({ loading: false })
+      throw new Error(
+        "OAuth requires Supabase configuration. Please set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in your .env file."
+      )
+    }
+
+    try {
+      // Default redirect URL to dashboard
+      const defaultRedirectTo = redirectTo || `${window.location.origin}/dashboard`
+
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider,
+        options: {
+          redirectTo: defaultRedirectTo,
+          // Optional: Request additional scopes
+          queryParams: {
+            access_type: "offline",
+            prompt: "consent",
+          },
+        },
+      })
+
+      if (error) throw error
+
+      // OAuth redirects to the provider, so we don't set user/session here
+      // The session will be set when the user returns from OAuth provider
+      // via the onAuthStateChange listener in initialize()
+      // Note: We don't reset loading here because the redirect happens immediately
+    } catch (error) {
+      console.error(`Error signing in with ${provider}:`, error)
       set({ loading: false })
       throw error
     }

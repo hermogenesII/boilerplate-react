@@ -38,6 +38,7 @@ export function useAuth() {
     loading,
     initialized,
     signIn: storeSignIn,
+    signInWithOAuth: storeSignInWithOAuth,
     signOut: storeSignOut,
     setUser,
     setLoading,
@@ -109,6 +110,7 @@ export function useAuth() {
     signIn: storeSignIn,
     signInAction, // React 19 form action
     signInPending,
+    signInWithOAuth: storeSignInWithOAuth, // OAuth sign in
     signOut,
     setUser,
     setLoading,

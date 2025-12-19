@@ -1,6 +1,9 @@
 import { createBrowserRouter } from "react-router-dom"
 import Landing from "@/pages/Landing"
 import Dashboard from "@/pages/Dashboard"
+import Login from "@/pages/Login"
+import Signup from "@/pages/Signup"
+import { ProtectedRoute } from "@/components/ProtectedRoute"
 
 /**
  * React Router Configuration
@@ -8,10 +11,9 @@ import Dashboard from "@/pages/Dashboard"
  * 
  * Routes:
  * - / (public) - Landing page (marketing)
+ * - /login (public) - Login page
+ * - /signup (public) - Signup page
  * - /dashboard (protected) - User dashboard (requires authentication)
- * 
- * TODO: Add authentication protection to /dashboard route
- * TODO: Add Login and Signup routes when auth components are ready
  */
 export const router = createBrowserRouter([
   {
@@ -19,23 +21,20 @@ export const router = createBrowserRouter([
     element: <Landing />,
   },
   {
-    path: "/dashboard",
-    element: <Dashboard />,
-    // TODO: Add protected route wrapper when auth is implemented
-    // element: (
-    //   <ProtectedRoute>
-    //     <Dashboard />
-    //   </ProtectedRoute>
-    // ),
+    path: "/login",
+    element: <Login />,
   },
-  // TODO: Add these routes when auth components are ready
-  // {
-  //   path: "/login",
-  //   element: <Login />,
-  // },
-  // {
-  //   path: "/signup",
-  //   element: <Signup />,
-  // },
+  {
+    path: "/signup",
+    element: <Signup />,
+  },
+  {
+    path: "/dashboard",
+    element: (
+      <ProtectedRoute>
+        <Dashboard />
+      </ProtectedRoute>
+    ),
+  },
 ])
 

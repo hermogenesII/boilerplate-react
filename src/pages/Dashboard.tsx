@@ -1,6 +1,8 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { User, Database, FileText, Settings } from "lucide-react"
+import { User, Database, FileText, Settings, LogOut } from "lucide-react"
+import { useAuth } from "@/hooks/useAuth"
+import { useNavigate } from "react-router-dom"
 
 /**
  * Dashboard Page Component
@@ -8,8 +10,21 @@ import { User, Database, FileText, Settings } from "lucide-react"
  * Mobile-first responsive design
  */
 export default function Dashboard() {
-  // TODO: Get user data from auth store when authentication is implemented
-  // const { user } = useAuth()
+  const { user, signOut } = useAuth()
+  const navigate = useNavigate()
+
+  /**
+   * Handle sign out
+   * Uses optimistic sign out from useAuth hook
+   */
+  const handleSignOut = async () => {
+    try {
+      await signOut()
+      navigate("/", { replace: true })
+    } catch (error) {
+      console.error("Error signing out:", error)
+    }
+  }
 
   return (
     <div className="min-h-screen bg-background">
@@ -20,13 +35,23 @@ export default function Dashboard() {
             <div>
               <h1 className="text-2xl md:text-3xl font-bold">Dashboard</h1>
               <p className="text-muted-foreground mt-1">
-                Welcome back! Here's your overview.
+                Welcome back{user?.email ? `, ${user.email.split("@")[0]}` : ""}! Here's your overview.
               </p>
             </div>
-            <Button className="w-full sm:w-auto">
-              <Settings className="mr-2 w-4 h-4" />
-              Settings
-            </Button>
+            <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+              <Button variant="outline" className="w-full sm:w-auto">
+                <Settings className="mr-2 w-4 h-4" />
+                Settings
+              </Button>
+              <Button
+                variant="outline"
+                onClick={handleSignOut}
+                className="w-full sm:w-auto"
+              >
+                <LogOut className="mr-2 w-4 h-4" />
+                Sign Out
+              </Button>
+            </div>
           </div>
         </div>
       </section>
@@ -145,7 +170,7 @@ export default function Dashboard() {
                   <div>
                     <p className="text-sm font-medium">Email</p>
                     <p className="text-sm text-muted-foreground">
-                      user@example.com
+                      {user?.email ?? "Not available"}
                     </p>
                   </div>
                   <Button variant="outline" className="w-full">
