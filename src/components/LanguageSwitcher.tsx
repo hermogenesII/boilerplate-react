@@ -56,7 +56,10 @@ export function LanguageSwitcher({
   className,
 }: LanguageSwitcherProps) {
   const { i18n } = useTranslation()
-  const currentLang = languages.find((lang) => lang.code === i18n.language) || languages[0]
+  
+  // Get current language, handling language codes like "en-US" -> "en"
+  const currentLangCode = i18n.language.split("-")[0] || i18n.language
+  const currentLang = languages.find((lang) => lang.code === currentLangCode) || languages[0]
 
   /**
    * Switch to selected language
@@ -86,7 +89,9 @@ export function LanguageSwitcher({
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-[150px]">
         {languages.map((lang) => {
-          const isSelected = lang.code === i18n.language
+          // Handle language codes like "en-US" -> "en"
+          const currentLangCode = i18n.language.split("-")[0] || i18n.language
+          const isSelected = lang.code === currentLangCode
           return (
             <DropdownMenuItem
               key={lang.code}

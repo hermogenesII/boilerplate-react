@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
@@ -17,27 +18,32 @@ import { useState } from "react"
 import { OAuthButtonGroup } from "./OAuthButton"
 
 /**
- * Signup Form Schema
- * Validates email, password, and confirm password
+ * Signup Form Schema Factory
+ * Creates schema with translated error messages
  */
-const signupSchema = z
+const createSignupSchema = (t: (key: string) => string) => z
   .object({
     email: z
       .string()
-      .min(1, "Email is required")
-      .email("Please enter a valid email address"),
+      .min(1, t("errors.emailRequired"))
+      .email(t("errors.emailRequired")),
     password: z
       .string()
-      .min(1, "Password is required")
-      .min(6, "Password must be at least 6 characters"),
-    confirmPassword: z.string().min(1, "Please confirm your password"),
+      .min(1, t("errors.passwordRequired"))
+      .min(6, t("errors.passwordTooShort")),
+    confirmPassword: z.string().min(1, t("errors.passwordRequired")),
   })
   .refine((data) => data.password === data.confirmPassword, {
-    message: "Passwords do not match",
+    message: t("errors.passwordsDoNotMatch"),
     path: ["confirmPassword"],
   })
 
-type SignupFormValues = z.infer<typeof signupSchema>
+// Type will be inferred from the schema created with translations
+type SignupFormValues = {
+  email: string
+  password: string
+  confirmPassword: string
+}
 
 /**
  * SignupForm Component
@@ -80,12 +86,13 @@ export function SignupForm({
   oauthProviders = ["google", "github"],
   showOAuthDivider = true,
 }: SignupFormProps) {
+  const { t } = useTranslation()
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
   // React Hook Form setup with Zod validation
   const form = useForm<SignupFormValues>({
-    resolver: zodResolver(signupSchema),
+    resolver: zodResolver(createSignupSchema(t)),
     defaultValues: {
       email: "",
       password: "",
@@ -156,7 +163,7 @@ export function SignupForm({
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Email</FormLabel>
+              <FormLabel>{t("auth.email")}</FormLabel>
               <FormControl>
                 <Input
                   type="email"
@@ -177,11 +184,11 @@ export function SignupForm({
           name="password"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Password</FormLabel>
+              <FormLabel>{t("auth.password")}</FormLabel>
               <FormControl>
                 <Input
                   type="password"
-                  placeholder="Create a password"
+                  placeholder={t("auth.password")}
                   autoComplete="new-password"
                   {...field}
                   className="w-full"
@@ -189,7 +196,7 @@ export function SignupForm({
               </FormControl>
               <FormMessage />
               <p className="text-xs text-muted-foreground">
-                Must be at least 6 characters
+                {t("errors.passwordTooShort")}
               </p>
             </FormItem>
           )}
@@ -201,11 +208,11 @@ export function SignupForm({
           name="confirmPassword"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Confirm Password</FormLabel>
+              <FormLabel>{t("auth.confirmPassword")}</FormLabel>
               <FormControl>
                 <Input
                   type="password"
-                  placeholder="Confirm your password"
+                  placeholder={t("auth.confirmPassword")}
                   autoComplete="new-password"
                   {...field}
                   className="w-full"
@@ -239,10 +246,10 @@ export function SignupForm({
           {isSubmitting ? (
             <>
               <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-              Creating account...
+              {t("common.loading")}
             </>
           ) : (
-            "Create Account"
+            t("auth.createAccount")
           )}
         </Button>
       </form>

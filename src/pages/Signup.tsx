@@ -1,4 +1,5 @@
 import { Link, useNavigate } from "react-router-dom"
+import { useTranslation } from "react-i18next"
 import { SignupForm } from "@/components/auth/SignupForm"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Container } from "@/components/layout/Container"
@@ -18,6 +19,7 @@ import { useEffect } from "react"
  * - Responsive layout
  */
 export default function Signup() {
+  const { t } = useTranslation()
   const navigate = useNavigate()
   const { isAuthenticated } = useAuth()
 
@@ -34,10 +36,10 @@ export default function Signup() {
         <Card className="w-full max-w-md mx-auto">
           <CardHeader className="space-y-1 text-center">
             <CardTitle className="text-2xl md:text-3xl font-bold">
-              Create an account
+              {t("auth.createAccountTitle")}
             </CardTitle>
             <CardDescription className="text-sm md:text-base">
-              Enter your information to get started
+              {t("auth.enterInfo")}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -50,13 +52,13 @@ export default function Signup() {
             {/* Login link - Mobile-first: Stack on mobile */}
             <div className="mt-6 text-center text-sm">
               <span className="text-muted-foreground">
-                Already have an account?{" "}
+                {t("auth.alreadyHaveAccount")}{" "}
               </span>
               <Link
                 to="/login"
                 className="text-primary hover:underline font-medium"
               >
-                Sign in
+                {t("auth.signIn")}
               </Link>
             </div>
           </CardContent>

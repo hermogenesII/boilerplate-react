@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom"
+import { useTranslation } from "react-i18next"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
@@ -17,21 +18,25 @@ import { Loader2 } from "lucide-react"
 import { OAuthButtonGroup } from "./OAuthButton"
 
 /**
- * Login Form Schema
- * Validates email and password inputs
+ * Login Form Schema Factory
+ * Creates schema with translated error messages
  */
-const loginSchema = z.object({
+const createLoginSchema = (t: (key: string) => string) => z.object({
   email: z
     .string()
-    .min(1, "Email is required")
-    .email("Please enter a valid email address"),
+    .min(1, t("errors.emailRequired"))
+    .email(t("errors.emailRequired")),
   password: z
     .string()
-    .min(1, "Password is required")
-    .min(6, "Password must be at least 6 characters"),
+    .min(1, t("errors.passwordRequired"))
+    .min(6, t("errors.passwordTooShort")),
 })
 
-type LoginFormValues = z.infer<typeof loginSchema>
+// Type will be inferred from the schema created with translations
+type LoginFormValues = {
+  email: string
+  password: string
+}
 
 /**
  * LoginForm Component
@@ -74,11 +79,12 @@ export function LoginForm({
   oauthProviders = ["google", "github"],
   showOAuthDivider = true,
 }: LoginFormProps) {
+  const { t } = useTranslation()
   const { signIn, signInAction, signInPending, signInError } = useAuth()
 
   // React Hook Form setup with Zod validation
   const form = useForm<LoginFormValues>({
-    resolver: zodResolver(loginSchema),
+    resolver: zodResolver(createLoginSchema(t)),
     defaultValues: {
       email: "",
       password: "",
@@ -124,7 +130,7 @@ export function LoginForm({
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Email</FormLabel>
+              <FormLabel>{t("auth.email")}</FormLabel>
               <FormControl>
                 <Input
                   type="email"
@@ -146,18 +152,18 @@ export function LoginForm({
           render={({ field }) => (
             <FormItem>
               <div className="flex items-center justify-between">
-                <FormLabel>Password</FormLabel>
+                <FormLabel>{t("auth.password")}</FormLabel>
                 <Link
                   to="/forgot-password"
                   className="text-sm text-primary hover:underline"
                 >
-                  Forgot password?
+                  {t("auth.forgotPassword")}
                 </Link>
               </div>
               <FormControl>
                 <Input
                   type="password"
-                  placeholder="Enter your password"
+                  placeholder={t("auth.password")}
                   autoComplete="current-password"
                   {...field}
                   className="w-full"
@@ -191,10 +197,10 @@ export function LoginForm({
           {signInPending || form.formState.isSubmitting ? (
             <>
               <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-              Signing in...
+              {t("common.loading")}
             </>
           ) : (
-            "Sign In"
+            t("auth.signIn")
           )}
         </Button>
       </form>

@@ -157,7 +157,13 @@ i18n
       order: ["localStorage", "navigator", "htmlTag"],
       // Cache user language preference
       caches: ["localStorage"],
+      // Look for language in localStorage key
+      lookupLocalStorage: "i18nextLng",
     },
+    // Supported languages
+    supportedLngs: ["en", "ko"],
+    // Non-explicit language fallback
+    nonExplicitSupportedLngs: true,
   })
 
 export default i18n
