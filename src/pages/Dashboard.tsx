@@ -6,8 +6,15 @@ import { useNavigate } from "react-router-dom"
 
 /**
  * Dashboard Page Component
- * Authenticated user dashboard - shown after login
- * Mobile-first responsive design
+ * 
+ * Authenticated user dashboard - shown after login.
+ * Mobile-first responsive design.
+ * 
+ * TODO: Customize this dashboard for your project:
+ * - Replace placeholder stats with real data from your database
+ * - Add your project-specific features and sections
+ * - Connect to your actual data using useSupabaseQuery hooks
+ * - Update quick actions to match your app's functionality
  */
 export default function Dashboard() {
   const { user, signOut } = useAuth()
@@ -59,16 +66,18 @@ export default function Dashboard() {
       {/* Main Content - Mobile-first grid */}
       <section className="container mx-auto px-4 py-6 md:py-8">
         {/* Stats Grid - 1 column on mobile, 2 on tablet, 4 on desktop */}
+        {/* TODO: Replace these placeholder stats with real data from your database */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-6 md:mb-8">
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Total Projects</CardTitle>
+              <CardTitle className="text-sm font-medium">Total Items</CardTitle>
               <Database className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">0</div>
               <p className="text-xs text-muted-foreground">
-                No projects yet
+                {/* TODO: Connect to your database table */}
+                Example stat
               </p>
             </CardContent>
           </Card>
@@ -81,7 +90,8 @@ export default function Dashboard() {
             <CardContent>
               <div className="text-2xl font-bold">0</div>
               <p className="text-xs text-muted-foreground">
-                No files uploaded
+                {/* TODO: Use useSupabaseStorage to get file count */}
+                Example stat
               </p>
             </CardContent>
           </Card>
@@ -94,7 +104,8 @@ export default function Dashboard() {
             <CardContent>
               <div className="text-2xl font-bold">--</div>
               <p className="text-xs text-muted-foreground">
-                Complete your profile
+                {/* TODO: Add profile completion logic */}
+                Example stat
               </p>
             </CardContent>
           </Card>
@@ -107,7 +118,8 @@ export default function Dashboard() {
             <CardContent>
               <div className="text-2xl font-bold">--</div>
               <p className="text-xs text-muted-foreground">
-                Recent activity
+                {/* TODO: Add activity tracking */}
+                Example stat
               </p>
             </CardContent>
           </Card>
@@ -140,17 +152,18 @@ export default function Dashboard() {
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-2">
+                {/* TODO: Replace with your app's actual quick actions */}
                 <Button variant="outline" className="w-full justify-start">
                   <Database className="mr-2 w-4 h-4" />
-                  Create New Project
+                  Example Action 1
                 </Button>
                 <Button variant="outline" className="w-full justify-start">
                   <FileText className="mr-2 w-4 h-4" />
-                  Upload File
+                  Example Action 2
                 </Button>
                 <Button variant="outline" className="w-full justify-start">
                   <Settings className="mr-2 w-4 h-4" />
-                  Manage Settings
+                  Example Action 3
                 </Button>
               </CardContent>
             </Card>

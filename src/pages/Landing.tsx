@@ -5,7 +5,9 @@ import { ArrowRight, CheckCircle2, Zap, Shield, Database, Code } from "lucide-re
 
 /**
  * Landing Page Component
- * Mobile-first responsive design showcasing the boilerplate features
+ * 
+ * Mobile-first responsive design for your application's landing page.
+ * TODO: Customize this page with your project's branding, features, and content.
  */
 export default function Landing() {
   return (
@@ -20,16 +22,18 @@ export default function Landing() {
           </div>
 
           {/* Main Heading - Responsive text sizes */}
+          {/* TODO: Customize this heading for your project */}
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
-            React + Supabase
+            Welcome to Your App
             <br />
-            <span className="text-primary">Boilerplate</span>
+            <span className="text-primary">Get Started Today</span>
           </h1>
 
           {/* Description */}
+          {/* TODO: Customize this description for your project */}
           <p className="max-w-2xl mx-auto text-lg text-muted-foreground sm:text-xl md:text-2xl">
-            A modern, production-ready boilerplate with authentication, database, 
-            and storage. Built with TypeScript, Tailwind CSS, and best practices.
+            Build amazing things with our modern platform. Get started in minutes 
+            with authentication, database, and storage built-in.
           </p>
 
           {/* CTA Buttons - Stack on mobile, side-by-side on desktop */}
@@ -155,10 +159,11 @@ export default function Landing() {
       </section>
 
       {/* Tech Stack Section */}
+      {/* TODO: Customize or remove this section based on your needs */}
       <section className="container mx-auto px-4 py-12 md:py-20 bg-muted/50 rounded-lg">
         <div className="text-center mb-12">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl mb-4">
-            Tech Stack
+            Built With Modern Technology
           </h2>
           <p className="text-lg text-muted-foreground">
             Powered by industry-leading tools and frameworks
@@ -192,14 +197,15 @@ export default function Landing() {
       </section>
 
       {/* CTA Section */}
+      {/* TODO: Customize CTA section for your project */}
       <section className="container mx-auto px-4 py-12 md:py-20">
         <Card className="border-2">
           <CardHeader className="text-center">
             <CardTitle className="text-3xl sm:text-4xl mb-4">
-              Ready to Build?
+              Ready to Get Started?
             </CardTitle>
             <CardDescription className="text-lg">
-              Start building your next project with this production-ready boilerplate
+              Join thousands of users building amazing things
             </CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col sm:flex-row gap-4 justify-center">
