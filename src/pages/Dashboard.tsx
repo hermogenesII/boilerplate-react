@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button"
 import { User, Database, FileText, Settings, LogOut } from "lucide-react"
 import { useAuth } from "@/hooks/useAuth"
 import { useNavigate } from "react-router-dom"
+import { Layout } from "@/components/layout/Layout"
 import { ThemeToggle } from "@/components/ThemeToggle"
 import { LanguageSwitcher } from "@/components/LanguageSwitcher"
 
@@ -36,7 +37,7 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <Layout showHeaderControls={false}>
       {/* Header Section - Mobile-first: Stack on mobile, horizontal on desktop */}
       <section className="border-b border-border bg-card">
         <div className="container mx-auto px-4 py-6 md:py-8">
@@ -203,7 +204,7 @@ export default function Dashboard() {
           </div>
         </div>
       </section>
-    </div>
+    </Layout>
   )
 }
 

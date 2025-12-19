@@ -1,8 +1,7 @@
 import { ResetPasswordForm } from "@/components/auth/ResetPasswordForm"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Container } from "@/components/layout/Container"
-import { ThemeToggle } from "@/components/ThemeToggle"
-import { LanguageSwitcher } from "@/components/LanguageSwitcher"
+import { Layout } from "@/components/layout/Layout"
 
 /**
  * Reset Password Page Component
@@ -15,13 +14,7 @@ import { LanguageSwitcher } from "@/components/LanguageSwitcher"
  */
 export default function ResetPassword() {
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center p-4">
-      {/* Header with Theme and Language Controls - Mobile-first: Top right */}
-      <header className="absolute top-4 right-4 flex gap-2 z-10">
-        <ThemeToggle />
-        <LanguageSwitcher />
-      </header>
-      
+    <Layout className="flex items-center justify-center p-4">
       <Container maxWidth="md" className="w-full">
         <Card className="w-full max-w-md mx-auto">
           <CardHeader className="space-y-1 text-center">
@@ -37,7 +30,7 @@ export default function ResetPassword() {
           </CardContent>
         </Card>
       </Container>
-    </div>
+    </Layout>
   )
 }
 
